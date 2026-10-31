@@ -1,0 +1,38 @@
+# Artefactos: publicar la ISO en Releases, nunca en Git.
+*.iso
+*.iso.part*
+*.zip
+*.AppImage
+*.squashfs
+*.qcow2
+*.img
+*.vdi
+*.vmdk
+linuxfs*
+rootfs/
+iso-tree/
+dist/
+build/
+output/
+
+# Temporales y sesiones.
+*.log
+*.pid
+*.ppm
+*.partial
+*.tmp
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Credenciales y configuración privada.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+secrets*

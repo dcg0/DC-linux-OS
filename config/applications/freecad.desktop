@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=FreeCAD
+Comment=Modelado paramétrico CAD 3D de código abierto
+Exec=/opt/freecad/FreeCAD.AppImage %F
+Icon=freecad
+Terminal=false
+StartupNotify=true
+Categories=Education;Science;Engineering;

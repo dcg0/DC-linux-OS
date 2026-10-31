@@ -1,0 +1,8 @@
+# Atajos predeterminados de DC-Linux
+alias ll='ls -alF --color=auto'
+alias la='ls -A --color=auto'
+alias l='ls -CF --color=auto'
+alias sistema='neofetch'
+alias dcmenu='dc-terminal-menu'
+alias actualizar='sudo apt update && sudo apt upgrade'
+alias redes='nmcli device status'

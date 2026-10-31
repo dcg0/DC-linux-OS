@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=RedCursor
+Comment=Standard-size neon red cursor for DC-Linux
+Inherits=Adwaita

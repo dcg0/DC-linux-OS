@@ -1,0 +1,8 @@
+${c1}DDDDDDD       ${c2}CCCCCCC
+${c1}DD    DD    ${c2}CC     CC
+${c1}DD     DD   ${c2}CC
+${c1}DD     DD   ${c2}CC
+${c1}DD     DD   ${c2}CC
+${c1}DD    DD    ${c2}CC     CC
+${c1}DDDDDDD       ${c2}CCCCCCC
+${c3}              DC-LINUX

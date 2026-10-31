@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "Payloads externos usados en DC-Linux 1.0; los binarios no se versionan en Git.",
+  "hash_algorithm": "sha256",
+  "applications": [
+    {
+      "name": "Arduino IDE",
+      "version": "2.3.10",
+      "filename": "arduino-ide_2.3.10_Linux_64bit.AppImage",
+      "size_bytes": 201750502,
+      "sha256": "79c8590a1744c220d72cbed0ea91c6e2a7f4594292699b2fb3364ebd713cd566",
+      "url": "https://downloads.arduino.cc/arduino-ide/arduino-ide_2.3.10_Linux_64bit.AppImage",
+      "project": "https://github.com/arduino/arduino-ide/releases/tag/2.3.10"
+    },
+    {
+      "name": "FreeCAD",
+      "version": "1.0.2",
+      "filename": "FreeCAD_1.0.2-conda-Linux-x86_64-py311.AppImage",
+      "size_bytes": 795892216,
+      "sha256": "e00be00ad9fdb12b05c5002bfd1aa2ea8126f2c1d4e2fb603eb7423b72904f61",
+      "url": "https://github.com/FreeCAD/FreeCAD-Bundle/releases/download/1.0.2/FreeCAD_1.0.2-conda-Linux-x86_64-py311.AppImage",
+      "project": "https://github.com/FreeCAD/FreeCAD-Bundle/releases/tag/1.0.2"
+    },
+    {
+      "name": "balenaEtcher",
+      "version": "2.1.9",
+      "filename": "balenaEtcher-linux-x64-2.1.9.zip",
+      "size_bytes": 202150269,
+      "sha256": "21ac9eb72a3f4d737623f85fc5ddd4073febb08b40e601b8051e99634da4fb09",
+      "url": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-linux-x64-2.1.9.zip",
+      "project": "https://github.com/balena-io/etcher/releases/tag/v2.1.9"
+    }
+  ]
+}

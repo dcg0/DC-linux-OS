@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Configurar Wine
+Comment=Configura Wine para ejecutar aplicaciones de Windows
+Exec=/usr/bin/winecfg-stable
+Icon=wine-launcher
+Terminal=false
+StartupNotify=true
+Categories=Settings;System;

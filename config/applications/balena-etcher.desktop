@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=balenaEtcher
+Comment=Grabar imágenes de sistema en unidades USB o tarjetas SD
+Exec=/opt/balena-etcher/balena-etcher
+Icon=drive-removable-media
+Terminal=false
+StartupNotify=true
+Categories=System;Utility;

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=RetroPie Setup
+Comment=Abre el repositorio oficial de RetroPie; no instala ni incluye emuladores.
+Exec=xdg-open https://github.com/RetroPie/RetroPie-Setup
+Icon=retropie
+Terminal=false
+StartupNotify=false
+Categories=Game;Utility;
+Keywords=RetroPie;emuladores;configuración;

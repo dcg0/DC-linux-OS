@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Arduino IDE
+Comment=Entorno para programar y cargar sketches en placas Arduino
+Exec=/opt/arduino-ide/arduino-ide.AppImage %F
+Icon=arduino
+Terminal=false
+StartupNotify=true
+Categories=Development;IDE;Electronics;
+MimeType=text/x-arduino;
