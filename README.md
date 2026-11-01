@@ -145,4 +145,4 @@ No necesitas una API, clave ni servicio de pago para reconstruir. Se usa GitHub 
 
 Cada componente conserva sus términos. No se asigna una licencia única nueva al conjunto ni se declara afiliación con los proyectos base o las aplicaciones.
 
-**Proyecto de DC laboratory
+**Proyecto de [dcg0](https://github.com/dcg0).**
