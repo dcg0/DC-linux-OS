@@ -1,20 +1,20 @@
 # Descargar, reconstruir y verificar
 
-## Una ISO, tres archivos de transporte
+## ISO segura: tres archivos de transporte
 
-La publicación [v1.0-reloj-neon](https://github.com/dcg0/DC-linux-OS/releases/tag/v1.0-reloj-neon) contiene la ISO en tres partes porque cada asset de GitHub Releases debe medir menos de 2 GiB. El conjunto reconstruye **exactamente el archivo original**, sin recomprimirlo ni modificarlo.
+La publicación privada [v1.0-reloj-neon](https://github.com/dcg0/DC-linux-OS/releases/tag/v1.0-reloj-neon) incluye la variante `-seguro.iso` en tres partes, porque cada asset de GitHub Releases debe medir menos de 2 GiB. Las partes reconstruyen **exactamente el archivo ISO seguro**, sin recomprimirlo ni alterarlo.
 
-El repo es privado. Inicia sesión con una cuenta autorizada; un error 404 puede indicar que no tienes acceso. No cambies la visibilidad para resolver una descarga.
+El repositorio y el release siguen siendo privados; inicia sesión con una cuenta autorizada. No cambies la visibilidad para resolver un error 404. La ISO anterior y sus partes permanecen sin cambios para preservar el historial, pero la ISO histórica contiene la clave privada de firma anterior: **no la redistribuyas; usa sólo la variante `-seguro.iso`.**
 
-Descarga en una sola carpeta:
+Descarga en una sola carpeta estos archivos:
 
 ```text
-DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon.iso.part01
-DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon.iso.part02
-DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon.iso.part03
-release-manifest.json
-SHA256SUMS.parts
-DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon.iso.sha256
+DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.part01
+DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.part02
+DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.part03
+release-manifest-seguro.json
+SHA256SUMS.seguro
+DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.sha256
 iso_release.py
 ```
 
@@ -22,26 +22,26 @@ El archivo “Source code” que genera GitHub no sustituye a estas partes. No i
 
 ## Opción recomendada: Python
 
-Necesitas Python 3.8 o posterior y espacio para las partes más **4,538,105,856 bytes adicionales**. Usa NTFS, exFAT, ext4 u otro sistema que acepte archivos de más de 4 GiB; FAT32 no sirve para guardar esta ISO completa.
+Necesitas Python 3.8 o posterior y espacio para las partes más **4,581,752,832 bytes adicionales**. Usa NTFS, exFAT, ext4 u otro sistema que acepte archivos de más de 4 GiB; FAT32 no sirve para guardar esta ISO completa.
 
 Dentro de la carpeta de descarga:
 
 ```bash
-python3 iso_release.py join --manifest release-manifest.json --output-dir .
+python3 iso_release.py join --manifest release-manifest-seguro.json --output-dir .
 ```
 
 En Windows:
 
 ```powershell
-py -3 .\iso_release.py join --manifest .\release-manifest.json --output-dir .
+py -3 .\iso_release.py join --manifest .\release-manifest-seguro.json --output-dir .
 ```
 
-La utilidad sigue el orden del manifiesto, verifica tamaño y SHA-256 de cada parte, comprueba la ISO completa y solo entonces renombra el archivo temporal. No sobrescribe una ISO o `.partial` existente. Si una parte falla, vuelve a descargar esa parte; no ignores el error. Si quedó un `.partial` por un apagado forzado, retíralo o muévelo antes de reintentar, después de confirmar que es una salida incompleta.
+La utilidad sigue el orden del manifiesto, verifica tamaño y SHA-256 de cada parte, comprueba la ISO completa y sólo entonces renombra el archivo temporal. No sobrescribe una ISO o `.partial` existente. Si una parte falla, vuelve a descargarla; no ignores el error.
 
 El archivo correcto al terminar es:
 
 ```text
-DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon.iso
+DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso
 ```
 
 ## Opción manual en Linux
@@ -49,13 +49,13 @@ DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon.iso
 Primero verifica todas las partes:
 
 ```bash
-sha256sum -c SHA256SUMS.parts
+sha256sum -c SHA256SUMS.seguro
 ```
 
-Solo si todas indican `OK`, une los archivos en este orden. El comando `test` evita sobrescribir una ISO existente:
+Sólo si todas indican `OK`, une los archivos en este orden. El comando `test` evita sobrescribir una ISO existente:
 
 ```bash
-ISO=DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon.iso
+ISO=DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso
 test ! -e "$ISO" && cat "$ISO.part01" "$ISO.part02" "$ISO.part03" > "$ISO"
 sha256sum -c "$ISO.sha256"
 ```
@@ -67,13 +67,13 @@ En macOS, puedes usar `shasum -a 256 -c` en lugar de `sha256sum -c`.
 Después de reconstruir:
 
 ```powershell
-(Get-FileHash .\DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon.iso -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso -Algorithm SHA256).Hash.ToLower()
 ```
 
 El resultado debe ser exactamente:
 
 ```text
-df93fdc85fc43933c0e1891ebac1372da2436137796cc16dd10f2875963a277d
+b07bb48d68d068f06fdf72f30f422832b7b6fe6912634151a1d3e71dfaa57c78
 ```
 
 Un SHA-256 coincidente demuestra que recibiste el mismo archivo publicado; **no demuestra por sí solo ausencia de vulnerabilidades ni compatibilidad con tu equipo**.
@@ -82,4 +82,4 @@ Un SHA-256 coincidente demuestra que recibiste el mismo archivo publicado; **no 
 
 Usa la ISO final, no las partes. Para USB, elige un dispositivo de 8 GB o más y una herramienta de grabación de imágenes. La escritura elimina el contenido del dispositivo elegido. Para una VM, adjunta la ISO como unidad óptica virtual y prueba primero la sesión live.
 
-La imagen contiene entradas BIOS y UEFI. Secure Boot y la instalación real en disco no están certificados en esta entrega. Más detalles en [Validación](VALIDACION.md).
+La imagen contiene entradas BIOS y UEFI. Se verificó la estructura estática del medio, no un arranque real en cada equipo. Secure Boot y la instalación real en disco no están certificados en esta entrega. Más detalles en [Validación](VALIDACION.md).

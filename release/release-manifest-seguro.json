@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "hash_algorithm": "sha256",
+  "release_tag": "v1.0-reloj-neon",
+  "iso": {
+    "name": "DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso",
+    "size_bytes": 4581752832,
+    "sha256": "b07bb48d68d068f06fdf72f30f422832b7b6fe6912634151a1d3e71dfaa57c78"
+  },
+  "part_size_bytes": 1572864000,
+  "parts": [
+    {
+      "name": "DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.part01",
+      "size_bytes": 1572864000,
+      "sha256": "180ad48ec333ce2bf8f04e7fc23e6f095c445940485b9f579ca885e526152f71"
+    },
+    {
+      "name": "DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.part02",
+      "size_bytes": 1572864000,
+      "sha256": "f2813b408472d6e5bc58e121582a505e9a9379bcc2239e488cc57850fd40f77a"
+    },
+    {
+      "name": "DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.part03",
+      "size_bytes": 1436024832,
+      "sha256": "0e7714aa7b912dbbd4ede5c583ed5c531d84b1de85e73c526233a5a22863b52e"
+    }
+  ]
+}

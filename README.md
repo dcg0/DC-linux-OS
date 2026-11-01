@@ -49,22 +49,24 @@ La imagen incorpora **Arduino IDE 2.3.10**, **FreeCAD 1.0.2** y **balenaEtcher 2
 
 ## Descargar y dejar lista la ISO
 
-| Build actual | `v1.0-reloj-neon` |
+| Build segura actual | `v1.0-reloj-neon` |
 | --- | --- |
-| Archivo final | `DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon.iso` |
-| Tamaño | 4,538,105,856 bytes — aproximadamente 4.54 GB / 4.23 GiB |
-| Distribución | Tres partes en [GitHub Releases](https://github.com/dcg0/DC-linux-OS/releases/tag/v1.0-reloj-neon), manifiesto, checksums y reconstructor |
+| Archivo final | `DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso` |
+| Tamaño | 4,581,752,832 bytes — aproximadamente 4.58 GB / 4.27 GiB |
+| Distribución | Tres partes `...-seguro.iso.part01` a `part03`, `release-manifest-seguro.json` y checksums en [GitHub Releases](https://github.com/dcg0/DC-linux-OS/releases/tag/v1.0-reloj-neon) |
 
-El repo y sus publicaciones **siguen siendo privados**: inicia sesión con una cuenta que tenga acceso. El ZIP automático de “Source code” contiene las fuentes, **no la ISO**.
+El repositorio y el release **siguen siendo privados**; el release permanece en borrador y no se publicó. Inicia sesión con una cuenta autorizada. El ZIP automático de “Source code” contiene las fuentes, **no la ISO**.
 
-### Ruta rápida
+La ISO segura excluye la clave privada de firma DKMS y conserva el certificado público. La versión histórica anterior y sus partes permanecen sin cambios para preservar el historial; **no redistribuyas esa ISO anterior**, porque contiene la clave privada previa. Usa la variante `-seguro.iso`.
 
-1. Descarga de la release las **tres** partes `.iso.part01`, `.iso.part02`, `.iso.part03`, `release-manifest.json` e `iso_release.py` en una misma carpeta.
-2. Necesitas espacio para las partes y otros 4.54 GB para la ISO final. No reconstruyas sobre FAT32: el archivo supera su límite por archivo.
+### Ruta rápida para la ISO segura
+
+1. Descarga las tres partes `DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.part01`, `...part02` y `...part03`, junto con `release-manifest-seguro.json`, `SHA256SUMS.seguro`, el checksum `.iso.sha256` e `iso_release.py` en una misma carpeta.
+2. Necesitas espacio para las partes y otros 4.58 GB para la ISO final. No reconstruyas sobre FAT32: el archivo supera su límite por archivo.
 3. Desde esa carpeta, ejecuta con **Python 3.8 o posterior**:
 
 ```bash
-python3 iso_release.py join --manifest release-manifest.json --output-dir .
+python3 iso_release.py join --manifest release-manifest-seguro.json --output-dir .
 ```
 
 En Windows usa `py -3` en lugar de `python3`. La utilidad verifica el tamaño y SHA-256 de cada parte y de la ISO final, sin sobrescribir una ISO existente ni borrar las partes.
@@ -73,17 +75,19 @@ En Windows usa `py -3` en lugar de `python3`. La utilidad verifica el tamaño y 
 <summary>Descarga con GitHub CLI, si ya tienes acceso</summary>
 
 ```bash
-gh release download v1.0-reloj-neon --repo dcg0/DC-linux-OS --dir descarga
-python3 descarga/iso_release.py join --manifest descarga/release-manifest.json --output-dir descarga
+gh release download v1.0-reloj-neon --repo dcg0/DC-linux-OS --dir descarga \
+  --pattern '*neon-seguro.iso.part*' --pattern 'release-manifest-seguro.json' \
+  --pattern 'SHA256SUMS.seguro' --pattern '*neon-seguro.iso.sha256' --pattern 'iso_release.py'
+python3 descarga/iso_release.py join --manifest descarga/release-manifest-seguro.json --output-dir descarga
 ```
 
 No guardes tokens en comandos, archivos o capturas.
 </details>
 
-**SHA-256 de la ISO final:**
+**SHA-256 de la ISO segura final:**
 
 ```text
-df93fdc85fc43933c0e1891ebac1372da2436137796cc16dd10f2875963a277d
+b07bb48d68d068f06fdf72f30f422832b7b6fe6912634151a1d3e71dfaa57c78
 ```
 
 [Guía completa de descarga, unión manual y verificación →](docs/DESCARGA.md)
@@ -100,10 +104,11 @@ Hay evidencia de integridad, estructura de arranque y vista previa gráfica. **N
 assets/               Portada, vista previa, fondo y logo
 config/               Snapshot de Conky, Xfce, cursor, lanzadores y terminal
 scripts/historical/   Recetas originales de remasterización
+scripts/security/     Hardening de rootfs y construcción/verificación de ISO segura
 tools/                División, reconstrucción y verificación de ISO
 tests/                Pruebas locales de las herramientas
-checksums/            SHA-256 de la ISO final
-release/              Manifiesto y checksums de sus partes
+checksums/            SHA-256 de las ISO segura e histórica
+release/              Manifiestos y checksums seguros e históricos
 metadata/             Informes del artefacto y procedencia de componentes
 docs/                 Descarga, compilación, componentes y validación
 ```
