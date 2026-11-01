@@ -44,6 +44,21 @@ No se incluyen en Git el rootfs completo, las ISOs base anteriores, los paquetes
 
 **Nunca empaquetes `/proc`, `/sys`, `/dev` o una sesión gráfica/chroot activa dentro del rootfs.** Las recetas finales incluyen comprobaciones contra montajes y procesos activos, además de negarse a sobrescribir determinados artefactos; no sustituyen una revisión de las rutas y permisos.
 
+## Construcción segura de la variante actual
+
+Para el rootfs y la ISO base preparados en este entorno, la secuencia versionada es:
+
+```bash
+sudo scripts/security/harden-rootfs.sh
+bash scripts/security/build-secure-iso.sh
+```
+
+La primera receta conserva la contraseña existente de `DC`, lo hace administrador, bloquea `root`/`demo`, desactiva autologin y activa actualizaciones APT programadas. La segunda crea una **ISO con nombre distinto**, verifica las cuentas, la página de inicio y las preferencias gráficas, reconstruye SquashFS y comprueba el arranque BIOS/UEFI y el checksum del contenido completo embebido, incluyendo archivos ISO9660 de varias extensiones.
+
+La clave MOK privada de origen se conserva dentro del rootfs de trabajo para no alterar la fuente ni las ISOs anteriores; `build-secure-iso.sh` excluye explícitamente `var/lib/dkms/mok.key` sólo al empaquetar esta nueva ISO y mantiene el certificado público. **No publiques la clave del rootfs ni redistribuyas las ISOs históricas que la contienen.** Para generar una variante distribuible no ejecutes las recetas de `scripts/historical/`: esas copias son sólo referencia y no incluyen la exclusión de seguridad actual.
+
+El constructor se niega a sobrescribir sus salidas. Necesita la ISO base `DC-Linux-1.0-x86_64-panel-inferior-apps-azul-home-retropie.iso`, su checksum, un rootfs revisado y espacio libre suficiente tanto en `/workspace` como en `/dev/shm`. Si una ejecución se interrumpe, inspecciona los artefactos parciales antes de reintentar; no borres ni reemplaces una ISO histórica.
+
 ## Distribuir otra ISO sin tocar Git
 
 La utilidad nueva solo divide y verifica archivos; no crea una distribución Linux:
@@ -59,7 +74,7 @@ La carpeta de salida no debe existir. El proceso no modifica la ISO de entrada y
 
 ```bash
 python3 -m unittest discover -s tests -v
-for script in scripts/historical/*.sh; do bash -n "$script" || exit 1; done
+for script in scripts/historical/*.sh scripts/security/*.sh; do bash -n "$script" || exit 1; done
 ```
 
 Las pruebas de Python cubren reconstrucción, corrupción, partes faltantes, archivos existentes, hashes incorrectos y rutas inseguras. No arrancan la ISO ni validan el instalador.
