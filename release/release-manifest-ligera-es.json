@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "hash_algorithm": "sha256",
+  "release_tag": "v1.0-reloj-neon",
+  "iso": {
+    "name": "DC-limux-OS.iso",
+    "size_bytes": 4299620352,
+    "sha256": "82e4ca34053ae6e9139473dd9b266c189fcec98ae9f50a290c168ce8f66399d7"
+  },
+  "part_size_bytes": 1572864000,
+  "parts": [
+    {
+      "name": "DC-limux-OS.iso.part01",
+      "size_bytes": 1572864000,
+      "sha256": "553e46731caa0c507b7f246e1eed91d14092ebaea28ad19417c4f0f7fcb259d8"
+    },
+    {
+      "name": "DC-limux-OS.iso.part02",
+      "size_bytes": 1572864000,
+      "sha256": "79eae3287b77307f783e86834beece4a5021df0104281a8e13db71dfeba3db6b"
+    },
+    {
+      "name": "DC-limux-OS.iso.part03",
+      "size_bytes": 1153892352,
+      "sha256": "9a8d06e7c95acf4f0b648b0a6babaed81d98b288cef26e5e37c68e5e31ea3238"
+    }
+  ]
+}

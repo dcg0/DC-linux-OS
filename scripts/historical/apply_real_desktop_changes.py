@@ -106,6 +106,9 @@ def add_panel(panel_path):
 
     plugins = child_prop(root, 'plugins')
     if plugins is not None:
+        clock = child_prop(plugins, 'plugin-1')
+        if clock is not None:
+            ensure_prop(clock, 'digital-time-format', 'string', '%I:%M %p')
         for separator_id in ('plugin-15', 'plugin-21', 'plugin-22', 'plugin-23', 'plugin-24'):
             separator = child_prop(plugins, separator_id)
             if separator is None:

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Complemento de aplicaciones
+Name[es]=Complemento de aplicaciones
+Comment=Instala aplicaciones opcionales desde repositorios oficiales
+Comment[es]=Instala aplicaciones opcionales desde repositorios oficiales
+Exec=xfce4-terminal --disable-server --title=Complemento --hold --execute /usr/local/bin/dc-linux-completar-sistema
+Icon=system-software-install
+Terminal=false
+Categories=System;
+StartupNotify=true

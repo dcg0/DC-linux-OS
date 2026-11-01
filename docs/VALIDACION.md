@@ -1,43 +1,38 @@
-# Qué está validado y qué falta
+# Validación de la ISO ligera en español
 
-La compilación segura sigue siendo **experimental**. Estas comprobaciones distinguen la evidencia real de lo que todavía no se ha probado.
+La imagen nueva es una compilación experimental. Se revisaron su integridad, el contenido del sistema y las entradas estáticas de arranque. Eso no sustituye las pruebas en una máquina virtual o en hardware.
 
-## Comprobaciones disponibles
+## Datos de la imagen
 
-| Comprobación | Evidencia y alcance |
+| Dato | Resultado |
 | --- | --- |
-| Integridad de ISO segura | SHA-256 `b07bb48d68d068f06fdf72f30f422832b7b6fe6912634151a1d3e71dfaa57c78`; tamaño de 4,581,752,832 bytes |
-| SquashFS embebida | [Informe seguro](../metadata/squashfs-info-secure.txt): superblock válido, formato 4.0 y compresión zstd |
-| Payload completo en ISO | SHA-256 y MD5 de la SquashFS coinciden con la fuente después de leer las dos extensiones ISO9660; tamaño verificado: 4,504,301,568 bytes |
-| Estructura de arranque | [Informe xorriso seguro](../metadata/boot-report-secure.txt): entradas El Torito BIOS y UEFI, MBR/isohybrid/GPT, volumen `DCLINUX10` |
-| Cuentas y autologin | `root` y `demo` bloqueados; `DC` conservado como administrador con su contraseña sin cambios; LightDM permite inicio manual, no autologin |
-| Actualizaciones | APT diario y actualizaciones desatendidas habilitados; origen MX permitido y Firefox no excluido. Firefox usa el canal APT de MX; su actualizador interno sigue deshabilitado por la política del paquete |
-| Clave de firma | La clave privada DKMS no está en la nueva SquashFS; el certificado público permanece. También se retiraron claves de prueba de documentación |
-| Configuración gráfica | Snapshot del rootfs y [captura virtual Xfce](../assets/desktop-preview.png): reloj 24 h, rojo/azul/verde, cursor, tema oscuro, escritorio sin iconos y panel centrado |
-| Transporte en partes | [Manifiesto seguro](../release/release-manifest-seguro.json) y [checksums de partes](../release/SHA256SUMS.seguro) registran orden, tamaño y hashes |
-| Utilidad de reconstrucción | Ocho pruebas locales cubren reconstrucción, corrupción, partes faltantes, archivos existentes, hashes erróneos y rutas inseguras |
+| Archivo | `DC-limux-OS.iso` |
+| Tamaño | 4,299,620,352 bytes (4.300 GB / 4.004 GiB) |
+| SHA-256 | `82e4ca34053ae6e9139473dd9b266c189fcec98ae9f50a290c168ce8f66399d7` |
+| SquashFS integrado | 4,222,185,472 bytes; SHA-256 `dc04f0625ff9e1b3aedc1b2162f061ee08e6760b7a4a90b6d8c9f182b6044353`; MD5 `486aa19fde15ac36d142977d7e2713f4` |
+| Verificación | La suma del ISO coincide con su [archivo `.sha256`](../release/DC-limux-OS.iso.sha256); el contenido SquashFS integrado coincide por SHA-256 con la copia local validada |
+| Arranque estático | El informe detecta entradas El Torito BIOS e imágenes UEFI, además de MBR/isohybrid/GPT |
 
-El reporte El Torito identifica `/boot/isolinux/isolinux.bin` para BIOS y `/boot/grub/efi.img` para UEFI. **Que esos cargadores estén presentes no demuestra que un equipo concreto haya arrancado correctamente.** La captura de Xfce usa una pantalla virtual, no una prueba física.
+La ISO es 282,132,480 bytes (0.263 GiB, 6.16 %) más pequeña que la variante segura anterior. Consulta el [informe de arranque](../metadata/boot-report-light-es.txt), los [datos de SquashFS](../metadata/squashfs-info-light-es.txt) y el [manifiesto de descarga](../release/release-manifest-ligera-es.json).
 
-La ISO anterior y sus activos se conservaron intactos por instrucción. Esa versión histórica contiene la clave privada de firma anterior; **no la redistribuyas**. La variante `-seguro.iso` es la que debe usarse. La nueva imagen conserva el certificado público y los módulos firmados.
+## Seguridad y cuentas
 
-## No se afirma como comprobado
+La nueva SquashFS no contiene la clave privada DKMS; conserva el certificado público. La comprobación también confirmó que no se empaquetan las carpetas personales anteriores `DC` ni `demo`. `root` queda bloqueado, no hay cuentas normales preconfiguradas y no hay inicio automático. LightDM permite elegir manualmente una sesión invitada temporal para el sistema en vivo. El lanzador del instalador está limitado a esa acción; no abre una consola administrativa general. La persona crea su cuenta durante la instalación.
 
-- Compatibilidad con todas las CPU, GPU, tarjetas Wi-Fi, audio o periféricos.
-- Secure Boot, CSM o todos los firmwares UEFI.
-- Instalación real en disco, dual boot, recuperación o persistencia.
-- Funcionamiento de extremo a extremo de cada aplicación, hardware USB de Arduino o aceleración KVM.
-- Ausencia de vulnerabilidades o auditoría de seguridad completa.
-- Reproducibilidad bit a bit del proceso original de construcción.
+El aviso de aplicaciones se prepara para cuentas nuevas del sistema instalado y se omite en la sesión en vivo. El complemento no instala nada sin confirmación: cuatro aplicaciones se ofrecen desde APT y RetroPie requiere confirmación separada. Los diccionarios ingleses y los componentes del sistema se conservaron.
 
-## Lista para próximas pruebas
+## Idioma, aplicaciones y escritorio
 
-- [ ] Arranque BIOS en una VM y registro de versión del hipervisor.
-- [ ] Arranque UEFI en una VM y registro de configuración.
-- [ ] Arranque live en hardware físico, indicando modelo y firmware.
-- [ ] Red, audio, gráficos, suspensión y periféricos.
-- [ ] Arduino/FreeCAD/Etcher/Boxes/Wine con una tarea de prueba concreta.
-- [ ] Instalación sobre un disco de prueba respaldado y primer reinicio.
-- [ ] Revisión de avisos/licencias y fuentes correspondientes antes de una redistribución pública.
+Se comprobó que el locale `es_MX.UTF-8` está disponible, que es el idioma predeterminado y que el teclado es latinoamericano. Firefox solicita español de México y mantiene la página de inicio `https://gooey.ai/2/LMDoj`. APT tiene activadas las actualizaciones periódicas de seguridad y Firefox no está excluido de las actualizaciones del paquete MX/APT. Algunas cadenas técnicas o de terceros siguen sin traducción al español; no se afirma una traducción completa de cada aplicación.
 
-Guarda resultados concretos, capturas y logs sin datos personales. No marques una prueba como aprobada solo porque un archivo o lanzador existe.
+La auditoría de SquashFS confirmó las aplicaciones conservadas —Arduino IDE, FreeCAD 1.0.2, balenaEtcher, GNOME Boxes/QEMU y Wine— y que LibreOffice, Thunderbird, Java JDK, VLC y RetroPie no están preinstalados. También revisó el reloj de 12 horas con AM/PM, sus colores, el fondo, el tema oscuro, el puntero rojo de tamaño normal, los lanzadores centrados y la ausencia de iconos en el escritorio.
+
+## Arranque y pruebas
+
+El informe de `xorriso` detecta `/boot/isolinux/isolinux.bin` para BIOS y `/boot/grub/efi.img` para UEFI. El hash del contenido SquashFS se verificó dentro del ISO final. Las ocho pruebas locales de la herramienta de división, unión y verificación pasaron; también pasaron las comprobaciones de sintaxis de los scripts y del manifiesto.
+
+La presencia de cargadores de arranque no demuestra que un equipo concreto arranque correctamente. No se ha probado el arranque real en una máquina virtual o en hardware, ni el arranque seguro, la instalación en disco, el doble arranque, la compatibilidad universal o el funcionamiento de cada aplicación con dispositivos reales.
+
+## Versiones anteriores
+
+Las ISO anteriores se conservaron. La variante segura anterior mantiene su SHA-256 `b07bb48d68d068f06fdf72f30f422832b7b6fe6912634151a1d3e71dfaa57c78`; la imagen histórica de 24 horas mantiene `df93fdc85fc43933c0e1891ebac1372da2436137796cc16dd10f2875963a277d`. Esa ISO histórica anterior a la variante segura contiene la clave privada DKMS previa: consérvala como archivo histórico y no la redistribuyas.

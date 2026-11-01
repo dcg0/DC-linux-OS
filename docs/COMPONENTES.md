@@ -1,31 +1,44 @@
-# Componentes de esta compilación
+# Componentes de la ISO ligera
 
-Las versiones siguientes describen este build, no prometen ser las últimas versiones disponibles. DC-Linux no es una edición oficial de los proyectos base ni de las aplicaciones.
+Las versiones describen los archivos integrados en esta compilación y no prometen ser las últimas disponibles. DC-Linux es una remasterización personal; no es una edición oficial de MX Linux, Debian ni de las aplicaciones incluidas.
 
-## Base y escritorio
+## Base, idioma y escritorio
 
-La metadata local identifica **MX Linux 25.3 Xfce x64 / Debian GNU/Linux 13**, con componentes live de MX/antiX, Xfce, Conky, GRUB/isolinux, fuentes Noto e iconos/temas de sus respectivos proyectos. El nombre visual es DC-Linux 1.0; se conservan los componentes y avisos de la base.
+La base es **MX Linux 25.3 Xfce x64 / Debian GNU/Linux 13**, con componentes del sistema en vivo de MX/antiX. El idioma predeterminado es español de México (`es_MX.UTF-8`), el teclado es latinoamericano y Firefox solicita el idioma `es-MX`. Se conserva la página de inicio configurada de Firefox.
 
-## Aplicaciones integradas
+Las traducciones disponibles se priorizan, pero algunas cadenas técnicas o de terceros pueden continuar en inglés. No se eliminaron diccionarios ingleses ni componentes de escritorio para forzar una traducción incompleta.
 
-| Aplicación | Integración de este build | Procedencia |
+El escritorio conserva un tema oscuro, el fondo actual, un escritorio sin iconos, lanzadores centrados, cursor rojo neón `RedCursor` de 24 px y reloj de 12 horas con AM/PM: horas rojas, minutos azules y fecha verde.
+
+## Aplicaciones que siguen dentro de la ISO
+
+| Aplicación | Integración | Procedencia |
 | --- | --- | --- |
-| Arduino IDE 2.3.10 | AppImage x86_64 en `/opt/arduino-ide`, con lanzador | [Arduino IDE](https://github.com/arduino/arduino-ide/releases/tag/2.3.10) |
-| FreeCAD 1.0.2 | AppImage x86_64 en `/opt/freecad`, con lanzador | [FreeCAD Bundle](https://github.com/FreeCAD/FreeCAD-Bundle/releases/tag/1.0.2) |
-| balenaEtcher 2.1.9 | Paquete ZIP Linux x64 integrado en `/opt/balena-etcher` | [Etcher](https://github.com/balena-io/etcher/releases/tag/v2.1.9) |
-| GNOME Boxes, QEMU y libvirt | Paquetes Debian y backend de virtualización | [GNOME Boxes](https://apps.gnome.org/Boxes/) / [QEMU](https://www.qemu.org/) |
-| Wine / Wine32 | Paquetes Debian y lanzador de configuración | [Wine](https://www.winehq.org/) |
-| Firefox, Thunar, Xfce Terminal | Navegador, archivos y terminal de la base/configuración | Proyectos originales y paquetes de la base |
-| Ranger, herramientas de terminal y Neofetch | Utilidades, alias y menú con identidad DC | [Ranger](https://github.com/ranger/ranger) / [Neofetch](https://github.com/dylanaraps/neofetch) |
+| Arduino IDE 2.3.10 | AppImage x86_64 en `/opt/arduino-ide` con lanzador | [Arduino IDE](https://github.com/arduino/arduino-ide/releases/tag/2.3.10) |
+| FreeCAD 1.0.2 | AppImage x86_64 en `/opt/freecad` con lanzador | [FreeCAD Bundle](https://github.com/FreeCAD/FreeCAD-Bundle/releases/tag/1.0.2) |
+| balenaEtcher 2.1.9 | Paquete Linux x64 en `/opt/balenaEtcher-linux-x64` | [Etcher](https://github.com/balena-io/etcher/releases/tag/v2.1.9) |
+| GNOME Boxes, QEMU y libvirt | Paquetes de la base; la virtualización depende de CPU/firmware y permisos | [Boxes](https://apps.gnome.org/Boxes/) / [QEMU](https://www.qemu.org/) |
+| Wine / Wine32 | Paquetes de la base; la compatibilidad depende de cada programa | [Wine](https://www.winehq.org/) |
+| Firefox, Thunar, Xfce Terminal y Ranger | Aplicaciones de la base y utilidades del escritorio | Proyectos originales y repositorios de la base |
 
-Los hashes de los tres payloads externos están en [app-sources.json](../metadata/app-sources.json). Las [notas originales de integración](../metadata/third-party-sources.md) conservan enlaces, criterios y detalles de permisos.
+La existencia de un paquete o lanzador no equivale a una prueba funcional en todo hardware. Boxes requiere virtualización y almacenamiento adecuados; Etcher escribe dispositivos y debe usarse con cuidado; Wine no garantiza compatibilidad con todo el software de Windows.
 
-La presencia de un binario ejecutable y su lanzador se comprueba en las recetas; no equivale a una prueba funcional de todas sus características. Arduino puede necesitar permisos de dispositivo; Boxes necesita virtualización y almacenamiento adecuados; Wine no garantiza compatibilidad con todo software de Windows. Etcher conserva su sandbox: no se recomienda desactivarlo con `--no-sandbox`.
+## Aplicaciones que se ofrecen después de instalar
 
-## RetroPie: acceso, no emuladores preinstalados
+Para reducir el tamaño de la ISO, no se integran estas aplicaciones:
 
-El lanzador abre el [proyecto oficial RetroPie-Setup](https://github.com/RetroPie/RetroPie-Setup). La imagen no incluye una instalación completa de RetroPie/EmulationStation, núcleos preconfigurados, ROMs ni BIOS. Una instalación posterior requiere red, dependencias y comprobar compatibilidad con la plataforma.
+- **LibreOffice**, con traducción y ayuda en español.
+- **Thunderbird**, con paquete de idioma español de México.
+- **Java JDK**, desde los repositorios configurados.
+- **VLC**, con traducciones disponibles.
+- **RetroPie-Setup**, descargado desde su repositorio oficial tras una confirmación aparte.
 
-## Licencias
+Después de instalar el sistema, el primer inicio muestra una sola vez un aviso en español con el botón «Descargar e instalar». El aviso se omite en la sesión en vivo. Para las cuatro aplicaciones APT se exige confirmar y autorizar `sudo`; RetroPie tiene una segunda confirmación y su configurador pide las decisiones de instalación. La documentación oficial describe Ubuntu y derivados de Debian, pero no certifica MX Linux 25/Debian 13. No se incluyen ROMs ni BIOS.
 
-Cada componente conserva su licencia, marcas y avisos. Consulta [NOTICE.md](../NOTICE.md) y los archivos de copyright/licencia dentro del sistema. No se asigna aquí una licencia global a todo el contenido de la ISO.
+## Seguridad, actualizaciones y procedencia
+
+No hay una cuenta personal preconfigurada; `root` está bloqueado, LightDM no inicia sesión automáticamente y la sesión invitada en vivo es temporal y manual. La instalación permite crear una cuenta personal. APT tiene actualizaciones de seguridad programadas. La clave privada DKMS se excluye de la ISO nueva; se conserva su certificado público.
+
+Consulta los enlaces, licencias y hashes de payloads en [fuentes de terceros](../metadata/third-party-sources.md), [app-sources.json](../metadata/app-sources.json), [RetroPie Debian/Ubuntu](https://retropie.org.uk/docs/Debian/) y el [repositorio oficial RetroPie-Setup](https://github.com/RetroPie/RetroPie-Setup).
+
+Cada componente conserva su licencia, marcas y avisos. No se asigna una licencia global nueva al contenido de la ISO.

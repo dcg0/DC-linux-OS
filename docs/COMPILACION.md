@@ -1,80 +1,41 @@
-# Fuentes y compilación
+# Compilación de la variante ligera en español
 
-## Qué permite este repo
+## Alcance
 
-Aquí se conserva el material pequeño que personalizó DC-Linux: arte, configuraciones finales, scripts de remasterización y metadatos del artefacto. La ISO completa se distribuye en Releases, fuera del historial de Git.
+La receta construye una ISO nueva desde un rootfs preparado y una ISO base local. No es una instalación desde cero ni garantiza reproducibilidad bit a bit. La salida tiene un nombre distinto (`DC-limux-OS.iso`) y no sobrescribe ninguna versión histórica.
 
-**Todavía no existe una receta hermética de construcción desde cero ni una garantía de reproducibilidad bit a bit.** Los scripts históricos son evidencia y punto de partida técnico, no una orden para ejecutarlos todos en secuencia sobre tu equipo principal.
+El repositorio y el release de GitHub se mantienen privados. No ejecutes las recetas históricas para producir una ISO distribuible: son referencias del proceso anterior y no aplican las comprobaciones actuales de seguridad.
 
-## Mapa de las fuentes
+## Cambios aplicados al rootfs
 
-- `config/conky-clock.conf`: reloj final de 24 horas y colores, copiado del rootfs que originó la última ISO.
-- `config/xfce4/`: defaults finales del esqueleto de usuario: panel, escritorio, cursor y lanzadores.
-- `config/cursor/RedCursor/`: tema binario de cursor y alias; su generación está en `apply_real_desktop_changes.py`.
-- `config/applications/` y `config/shell/`: lanzadores, alias, menú de terminal y arte ASCII.
-- `assets/`: portada aportada por el autor, vista previa, fondo y logo.
-- `scripts/historical/`: copias de las recetas originales, sin ejecutarlas al clonar.
-- `metadata/third-party-sources.md`: notas de procedencia, versiones y hashes de los binarios de aplicaciones usados.
+En el rootfs de trabajo se retiraron mediante APT únicamente LibreOffice, Thunderbird, Java JDK, VLC y el acceso de RetroPie. La simulación de APT se revisó antes de aplicar la purga. Se conservaron Arduino IDE, FreeCAD 1.0.2, balenaEtcher, GNOME Boxes/QEMU, Wine, diccionarios ingleses y los componentes del escritorio.
 
-El `dc-linux-conky-clock.conf` antiguo que existía en el área de trabajo no se usa como configuración final: el snapshot versionado es el que contiene `size=62`, `%H`, `%M` y los colores de esta entrega.
+`prepare-accountless-live.sh` deja `root` bloqueado, elimina las cuentas de demostración y respaldo de la imagen, desactiva el inicio automático, habilita una sesión invitada temporal para el sistema en vivo, limita el lanzador del instalador y limpia identificadores/estado previo. Configura español de México, teclado latinoamericano, Firefox con idioma solicitado `es-MX` y el aviso de primer inicio que solo se copia a cuentas nuevas del sistema instalado.
 
-## Entorno que usaron las recetas
+El complemento de primer inicio no instala aplicaciones al abrirse. LibreOffice, Thunderbird, Java JDK y VLC se ofrecen por APT después de confirmar; RetroPie se descarga desde el repositorio oficial solo tras una confirmación aparte. No se eliminaron diccionarios ingleses para no retirar dependencias del escritorio.
 
-Las recetas apuntan a `/workspace/rootfs`, `/workspace/iso-tree`, ISOs base con nombres concretos y temporales de `/dev/shm`. La receta inicial también referencia `/home/ubuntu/upload/1000053771.png`; el logo se conserva en `assets/dc-linux-logo-original.png` para adaptar esa ruta en una copia de trabajo.
+## Construcción
 
-Necesitan un rootfs ya preparado y, según la fase, herramientas como:
-
-- Bash, Python, Pillow y pycdlib.
-- `mksquashfs`, `unsquashfs`, `xorriso`, `sha256sum`, `md5sum`, `findmnt` y `sudo`/`chroot`.
-- Xfce, Conky, `xcursorgen` y fuentes Noto Sans dentro del sistema objetivo.
-- Para las capturas: Xvfb, D-Bus, `wmctrl` y `xdotool`.
-- Para las aplicaciones: APT, repositorios configurados, arquitectura i386 donde corresponda, y AppImages/ZIPs previamente descargados.
-
-La personalización también presupone el usuario `DC` con UID/GID `1001`. La instalación temporal de paquetes modifica DNS y `policy-rc.d` dentro del rootfs y luego intenta restaurarlos. Debe revisarse en un entorno de trabajo aislado y con copias de seguridad.
-
-## Secuencia histórica, no automatización turnkey
-
-1. Preparar el árbol de MX Linux y aplicar la identidad inicial (`apply_dc_linux.py`).
-2. Integrar las aplicaciones y recursos con las recetas de instalación y variantes `apps`/`azul`.
-3. Aplicar el escritorio final (`apply_real_desktop_changes.py`).
-4. Empaquetar con `build-dclinux-clock-color-center.sh`, que utiliza la ISO `apps-azul-home-retropie` como base de arranque.
-5. Revisar SquashFS, el contenido embebido, el informe El Torito y el checksum final.
-
-No se incluyen en Git el rootfs completo, las ISOs base anteriores, los paquetes descargados ni los intermediarios SquashFS. Las versiones de APT, el estado del rootfs, fechas, permisos, orden de archivos y parámetros de compresión pueden alterar el resultado.
-
-**Nunca empaquetes `/proc`, `/sys`, `/dev` o una sesión gráfica/chroot activa dentro del rootfs.** Las recetas finales incluyen comprobaciones contra montajes y procesos activos, además de negarse a sobrescribir determinados artefactos; no sustituyen una revisión de las rutas y permisos.
-
-## Construcción segura de la variante actual
-
-Para el rootfs y la ISO base preparados en este entorno, la secuencia versionada es:
+En el entorno que contiene `/workspace/rootfs` y la ISO base segura con su checksum:
 
 ```bash
-sudo scripts/security/harden-rootfs.sh
-bash scripts/security/build-secure-iso.sh
+sudo bash scripts/security/prepare-accountless-live.sh /workspace/rootfs
+bash scripts/security/build-accountless-iso.sh
 ```
 
-La primera receta conserva la contraseña existente de `DC`, lo hace administrador, bloquea `root`/`demo`, desactiva autologin y activa actualizaciones APT programadas. La segunda crea una **ISO con nombre distinto**, verifica las cuentas, la página de inicio y las preferencias gráficas, reconstruye SquashFS y comprueba el arranque BIOS/UEFI y el checksum del contenido completo embebido, incluyendo archivos ISO9660 de varias extensiones.
+El constructor revisa cuentas, políticas de APT/Firefox, idioma, escritorio, aplicaciones retenidas y acceso al instalador antes de empaquetar. Crea una SquashFS nueva, excluye `var/lib/dkms/mok.key` y los homes retirados, y conserva el certificado público DKMS. Después reemplaza el linuxfs de la ISO base, sin tocar esa ISO original.
 
-La clave MOK privada de origen se conserva dentro del rootfs de trabajo para no alterar la fuente ni las ISOs anteriores; `build-secure-iso.sh` excluye explícitamente `var/lib/dkms/mok.key` sólo al empaquetar esta nueva ISO y mantiene el certificado público. **No publiques la clave del rootfs ni redistribuyas las ISOs históricas que la contienen.** Para generar una variante distribuible no ejecutes las recetas de `scripts/historical/`: esas copias son sólo referencia y no incluyen la exclusión de seguridad actual.
+Las comprobaciones finales verifican el SquashFS completo, la suma de verificación del contenido integrado —incluidas extensiones ISO9660 múltiples—, la suma de la ISO final y las entradas El Torito BIOS y UEFI. La validación estática no sustituye una prueba de arranque real.
 
-El constructor se niega a sobrescribir sus salidas. Necesita la ISO base `DC-Linux-1.0-x86_64-panel-inferior-apps-azul-home-retropie.iso`, su checksum, un rootfs revisado y espacio libre suficiente tanto en `/workspace` como en `/dev/shm`. Si una ejecución se interrumpe, inspecciona los artefactos parciales antes de reintentar; no borres ni reemplaces una ISO histórica.
+## Requisitos y límites
 
-## Distribuir otra ISO sin tocar Git
+Se necesitan Bash, Python 3, `mksquashfs`, `unsquashfs`, `xorriso`, `sha256sum`, `md5sum`, `findmnt`, `sudo` y `chroot`, además de espacio libre en `/workspace` y `/dev/shm`. El script se niega a sobrescribir artefactos existentes o a empaquetar montajes activos.
 
-La utilidad nueva solo divide y verifica archivos; no crea una distribución Linux:
-
-```bash
-python3 tools/iso_release.py split /ruta/compilacion.iso /ruta/nueva-carpeta \
-  --part-size-mib 1500 --expected-sha256 HASH_SHA256_CONOCIDO --tag nueva-etiqueta
-```
-
-La carpeta de salida no debe existir. El proceso no modifica la ISO de entrada y genera partes, manifiesto y checksums. Publica esos archivos como assets de una Release y conserva en Git únicamente los metadatos pequeños. No añadas LFS ni servicios facturables sin decidirlo expresamente.
-
-## Pruebas locales
+Si una compilación se interrumpe, revisa sus salidas parciales antes de reintentar. No borres ni reemplaces ISOs anteriores para recuperar espacio sin comprobar primero su identidad. La ruta y checksum de la base usada están especificados por el constructor; verifica que ambos existan antes de ejecutar.
 
 ```bash
 python3 -m unittest discover -s tests -v
-for script in scripts/historical/*.sh scripts/security/*.sh; do bash -n "$script" || exit 1; done
+for script in scripts/security/*.sh scripts/addons/*.sh; do bash -n "$script" || exit 1; done
 ```
 
-Las pruebas de Python cubren reconstrucción, corrupción, partes faltantes, archivos existentes, hashes incorrectos y rutas inseguras. No arrancan la ISO ni validan el instalador.
+Las recetas originales están en `scripts/historical/`; no son un proceso integral listo para repetir y no deben usarse para distribuir otra variante segura.

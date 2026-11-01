@@ -1,0 +1,25 @@
+{
+  "nombre": "Complemento de aplicaciones de DC-Linux",
+  "idioma": "es-MX",
+  "uso": "Solo después de instalar DC-Linux; no se ejecuta en Live",
+  "instalador": "completar-sistema-es.sh",
+  "aplicaciones": {
+    "apt": [
+      "libreoffice",
+      "libreoffice-l10n-es",
+      "libreoffice-help-es",
+      "thunderbird",
+      "thunderbird-l10n-es-mx",
+      "default-jdk",
+      "vlc",
+      "vlc-l10n",
+      "hunspell-es (opcional si está disponible)"
+    ],
+    "retropie": {
+      "fuente": "https://github.com/RetroPie/RetroPie-Setup.git",
+      "accion": "clona y abre el configurador oficial solo tras una confirmación aparte; instalación interactiva no garantizada en MX Linux 25/Debian 13"
+    }
+  },
+  "requisitos": ["x86_64", "MX Linux o derivado Debian", "internet", "sudo", "espacio libre"],
+  "roms_y_bios": "No incluidos"
+}

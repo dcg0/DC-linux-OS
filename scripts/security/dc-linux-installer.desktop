@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar DC Linux
+Comment=Iniciar el instalador en una sesión live de DC Linux
+Exec=/usr/local/bin/dc-linux-install-launcher
+Icon=system-software-install
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true

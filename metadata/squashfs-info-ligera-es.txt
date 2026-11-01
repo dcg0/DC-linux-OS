@@ -1,0 +1,17 @@
+Found a valid SQUASHFS 4:0 superblock on /dev/shm/linuxfs-dc-limux-os-accountless.
+Creation or last append time Sun Nov  1 15:14:14 2026
+Filesystem size 4222182504 bytes (4123225.10 Kbytes / 4026.59 Mbytes)
+Compression zstd
+Block size 262144
+Filesystem is exportable via NFS
+Inodes are compressed
+Data is compressed
+Uids/Gids (Id table) are compressed
+Fragments are compressed
+Always-use-fragments option is not specified
+Xattrs are compressed
+Duplicates are removed
+Number of fragments 8365
+Number of inodes 321378
+Number of ids 37
+Number of xattr ids 2

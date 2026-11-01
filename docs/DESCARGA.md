@@ -1,85 +1,60 @@
 # Descargar, reconstruir y verificar
 
-## ISO segura: tres archivos de transporte
+## Versión privada
 
-La publicación privada [v1.0-reloj-neon](https://github.com/dcg0/DC-linux-OS/releases/tag/v1.0-reloj-neon) incluye la variante `-seguro.iso` en tres partes, porque cada asset de GitHub Releases debe medir menos de 2 GiB. Las partes reconstruyen **exactamente el archivo ISO seguro**, sin recomprimirlo ni alterarlo.
+La nueva ISO ligera está en borrador en [v1.0-reloj-neon](https://github.com/dcg0/DC-linux-OS/releases/tag/v1.0-reloj-neon). El repositorio y la versión siguen privados; inicia sesión con una cuenta autorizada. No cambies su visibilidad para resolver un error de acceso. Las ISO y los archivos anteriores permanecen intactos.
 
-El repositorio y el release siguen siendo privados; inicia sesión con una cuenta autorizada. No cambies la visibilidad para resolver un error 404. La ISO anterior y sus partes permanecen sin cambios para preservar el historial, pero la ISO histórica contiene la clave privada de firma anterior: **no la redistribuyas; usa sólo la variante `-seguro.iso`.**
-
-Descarga en una sola carpeta estos archivos:
+GitHub limita el tamaño individual de los assets de release, así que la ISO se ofrece en partes menores de 2 GiB. Descarga todas las partes `DC-limux-OS.iso.part*` que enumera el manifiesto, además de:
 
 ```text
-DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.part01
-DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.part02
-DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.part03
-release-manifest-seguro.json
-SHA256SUMS.seguro
-DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso.sha256
-iso_release.py
+release-manifest-ligera-es.json
+SHA256SUMS-ligera-es
+DC-limux-OS.iso.sha256
+`iso_release.py` (descárgalo desde [tools/iso_release.py](../tools/iso_release.py) en el repositorio privado)
 ```
 
-El archivo “Source code” que genera GitHub no sustituye a estas partes. No intentes arrancar, descomprimir o grabar una `.part` por separado.
+El archivo «Código fuente» que GitHub genera automáticamente no contiene la ISO. No intentes arrancar, descomprimir ni grabar una parte por separado.
 
-## Opción recomendada: Python
+## Reconstrucción recomendada
 
-Necesitas Python 3.8 o posterior y espacio para las partes más **4,581,752,832 bytes adicionales**. Usa NTFS, exFAT, ext4 u otro sistema que acepte archivos de más de 4 GiB; FAT32 no sirve para guardar esta ISO completa.
+Necesitas Python 3.8 o posterior y espacio libre para las partes más el archivo ISO final. Usa NTFS, exFAT, ext4 u otro sistema que permita archivos de más de 4 GiB; FAT32 no sirve.
 
-Dentro de la carpeta de descarga:
+En la carpeta donde descargaste los archivos, ejecuta:
 
 ```bash
-python3 iso_release.py join --manifest release-manifest-seguro.json --output-dir .
+python3 iso_release.py join --manifest release-manifest-ligera-es.json --output-dir .
 ```
 
 En Windows:
 
 ```powershell
-py -3 .\iso_release.py join --manifest .\release-manifest-seguro.json --output-dir .
+py -3 .\iso_release.py join --manifest .\release-manifest-ligera-es.json --output-dir .
 ```
 
-La utilidad sigue el orden del manifiesto, verifica tamaño y SHA-256 de cada parte, comprueba la ISO completa y sólo entonces renombra el archivo temporal. No sobrescribe una ISO o `.partial` existente. Si una parte falla, vuelve a descargarla; no ignores el error.
+La herramienta comprueba el tamaño y SHA-256 de cada parte, reconstruye la ISO en el orden del manifiesto y valida el archivo completo antes de renombrarlo. No sobrescribe una ISO ni un archivo `.partial` existente. Si una parte falla, vuelve a descargarla.
 
-El archivo correcto al terminar es:
+## Verificación independiente
 
-```text
-DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso
-```
-
-## Opción manual en Linux
-
-Primero verifica todas las partes:
+Tras reconstruir el archivo `DC-limux-OS.iso`:
 
 ```bash
-sha256sum -c SHA256SUMS.seguro
+sha256sum -c DC-limux-OS.iso.sha256
 ```
 
-Sólo si todas indican `OK`, une los archivos en este orden. El comando `test` evita sobrescribir una ISO existente:
-
-```bash
-ISO=DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso
-test ! -e "$ISO" && cat "$ISO.part01" "$ISO.part02" "$ISO.part03" > "$ISO"
-sha256sum -c "$ISO.sha256"
-```
-
-En macOS, puedes usar `shasum -a 256 -c` en lugar de `sha256sum -c`.
-
-## Comprobación independiente en Windows
-
-Después de reconstruir:
+En macOS puede usarse `shasum -a 256 -c DC-limux-OS.iso.sha256`. En Windows PowerShell:
 
 ```powershell
-(Get-FileHash .\DC-Linux-1.0-x86_64-reloj-24h-colores-cursor-neon-seguro.iso -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\DC-limux-OS.iso -Algorithm SHA256).Hash.ToLower()
 ```
 
-El resultado debe ser exactamente:
+El valor esperado está en `DC-limux-OS.iso.sha256` y en el manifiesto. Un SHA-256 coincidente prueba que tienes el mismo archivo de la versión; no demuestra por sí solo que sea seguro para todos los usos o compatible con tu equipo.
 
-```text
-b07bb48d68d068f06fdf72f30f422832b7b6fe6912634151a1d3e71dfaa57c78
-```
+## Complemento postinstalación
 
-Un SHA-256 coincidente demuestra que recibiste el mismo archivo publicado; **no demuestra por sí solo ausencia de vulnerabilidades ni compatibilidad con tu equipo**.
+El aviso de primer inicio y el instalador de aplicaciones ya están dentro de la ISO. También se ofrece el [complemento descargable `dc-linux-complemento-es.tar.gz`](https://github.com/dcg0/DC-linux-OS/releases/download/v1.0-reloj-neon/dc-linux-complemento-es.tar.gz) y su [suma SHA-256](https://github.com/dcg0/DC-linux-OS/releases/download/v1.0-reloj-neon/dc-linux-complemento-es.tar.gz.sha256). Solo funciona después de instalar DC-Linux; no se ejecuta en la sesión en vivo y pide confirmación antes de instalar las aplicaciones.
 
-## Preparar un USB o una VM
+## USB o máquina virtual
 
-Usa la ISO final, no las partes. Para USB, elige un dispositivo de 8 GB o más y una herramienta de grabación de imágenes. La escritura elimina el contenido del dispositivo elegido. Para una VM, adjunta la ISO como unidad óptica virtual y prueba primero la sesión live.
+Usa la ISO reconstruida, no las partes. Para USB elige un dispositivo de 8 GB o más; grabar la imagen borra el contenido del dispositivo seleccionado. Para una máquina virtual, adjunta la ISO como unidad óptica y prueba primero la sesión en vivo.
 
-La imagen contiene entradas BIOS y UEFI. Se verificó la estructura estática del medio, no un arranque real en cada equipo. Secure Boot y la instalación real en disco no están certificados en esta entrega. Más detalles en [Validación](VALIDACION.md).
+El informe estático confirma entradas de arranque BIOS y UEFI. No certifica el arranque seguro, todos los firmwares, compatibilidad universal ni una instalación real en disco. Consulta [Validación](VALIDACION.md).

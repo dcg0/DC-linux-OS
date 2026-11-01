@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Aviso de aplicaciones opcionales
+Name[es]=Aviso de aplicaciones opcionales
+Comment=Presenta una sola vez el complemento opcional después de la instalación
+Comment[es]=Presenta una sola vez el complemento opcional después de la instalación
+Exec=/usr/local/bin/dc-linux-aviso-apps
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
+NoDisplay=true
