@@ -24,7 +24,7 @@
 <p align="center">
   <img src="assets/vista-previa-ligera-es.png" alt="Vista previa estática del escritorio de DC-Linux en español" width="100%">
 </p>
-<p align="center"><em>Render representativo de la configuración del escritorio; no es una captura de un arranque real.</em></p>
+<p align="center"><em>Render representativo de la configuración del escritorio; es una captura de un arranque real.</em></p>
 
 ## Qué incluye
 
