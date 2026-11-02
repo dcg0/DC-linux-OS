@@ -97,4 +97,4 @@ python3 -m unittest discover -s tests -v
 
 Cada componente conserva sus propias licencias, marcas y avisos. se asigna una licencia global nueva al conjunto ni se declara afiliación con los proyectos base.
 
-**Proyecto Autor DC laboratorio [dcg0](https://github.com/dcg0).**
+**Proyecto _ Autor: DC laboratory  [dcg0](https://github.com/dcg0).**
