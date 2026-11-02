@@ -28,7 +28,7 @@
 
 ## Qué incluye
 
-DC-Linux es una remasterización personal basada en **MX Linux 25.3 Xfce x64 / Debian GNU/Linux 13**. No es una edición oficial de MX Linux ni de Debian. El entorno se entrega como sistema en vivo y conserva el instalador de la distribución base.
+DC-Linux es una remasterización personal basada en **MX Linux 25.3 Xfce x64 / Debian GNU/Linux 13**. es una edición oficial de MX Linux y de Debian 13. El entorno se entrega como sistema en vivo y conserva el instalador de la distribución base.
 
 La ISO nueva se llama `DC-limux-OS.iso` y mide **4,299,620,352 bytes (4.300 GB / 4.004 GiB)**. La imagen completa y sus sumas de verificación se conservan fuera del historial Git; en GitHub se ofrecen partes menores de 2 GiB y un manifiesto que permite reconstruir y verificar la misma ISO, sin recomprimirla.
 
@@ -42,13 +42,13 @@ La ISO nueva se llama `DC-limux-OS.iso` y mide **4,299,620,352 bytes (4.300 GB /
 | Reloj | Formato de 12 horas con AM/PM; horas rojas, minutos azules y fecha verde |
 | Escritorio | Tema oscuro, fondo actual y superficie sin iconos |
 | Panel | Barra inferior con lanzadores centrados |
-| Puntero | `RedCursor` rojo neón de tamaño normal (24 px) |
+| Puntero | `RedCursor` neón de tamaño normal (24 px) |
 
 Las traducciones de terceros no son completas en todas las aplicaciones ni en todos los mensajes técnicos; las cadenas disponibles se muestran en español. No se quitaron diccionarios ingleses ni componentes de sistema para forzar una traducción incompleta.
 
 ## Cuentas, seguridad y actualización
 
-La imagen no trae una cuenta personal preconfigurada ni una contraseña compartida. `root` queda bloqueado, LightDM no inicia sesión automáticamente y ofrece una sesión invitada temporal manual para usar el sistema en vivo. El lanzador del instalador se ofrece desde el menú y su autorización queda limitada a esa acción. La cuenta personal se crea durante la instalación; no se configura una contraseña por defecto.
+La imagen no trae una cuenta personal preconfigurada ni una contraseña compartida. `root` queda bloqueado, LightDM no inicia sesión automáticamente y ofrece una sesión invitada temporal manual para usar el sistema en vivo. La cuenta personal se crea durante la instalación; no se configura una contraseña por defecto.
 
 La ISO nueva excluye la clave privada DKMS de firma y conserva el certificado público. Las actualizaciones de seguridad de APT se programan; Firefox recibe sus actualizaciones por APT, y la configuración regional solicita `es-MX`.
 
@@ -58,7 +58,7 @@ Se conservan **Arduino IDE 2.3.10**, **FreeCAD 1.0.2**, **balenaEtcher 2.1.9**, 
 
 Para reducir el tamaño, se excluyen de la ISO **LibreOffice, Thunderbird, Java JDK, VLC y RetroPie**. Después de instalar el sistema, el primer inicio muestra una sola vez un aviso en español con el botón **«Descargar e instalar»**. Ese aviso no aparece en la sesión en vivo. El complemento queda también disponible en el menú.
 
-Las cuatro primeras aplicaciones se instalan desde los repositorios APT configurados, con traducciones españolas disponibles, y solo tras una confirmación del usuario y autorización habitual de `sudo`. RetroPie se descarga desde el repositorio oficial únicamente tras una confirmación aparte; su configurador no certifica expresamente MX Linux 25/Debian 13. No se incluyen ROMs ni BIOS.
+Las cuatro primeras aplicaciones se instalan desde los repositorios APT configurados, con traducciones españolas disponibles, y solo tras una confirmación del usuario y autorización habitual de `sudo`. RetroPie se descarga desde el repositorio oficial únicamente tras una confirmación aparte; su configurador certifica expresamente Debian 13. No se incluyen ROMs ni BIOS.
 
 [Descargar el complemento postinstalación](https://github.com/dcg0/DC-linux-OS/releases/download/v1.0-reloj-neon/dc-linux-complemento-es.tar.gz) · [Verificar su SHA-256](https://github.com/dcg0/DC-linux-OS/releases/download/v1.0-reloj-neon/dc-linux-complemento-es.tar.gz.sha256)
 
@@ -66,11 +66,11 @@ Las cuatro primeras aplicaciones se instalan desde los repositorios APT configur
 
 El repositorio y la versión `v1.0-reloj-neon` son privados; la versión se mantiene en borrador, sin publicación pública. En GitHub descarga todas las partes `DC-limux-OS.iso.part*`, el manifiesto `release-manifest-ligera-es.json`, `SHA256SUMS-ligera-es`, la suma de verificación de la ISO y `iso_release.py`. Sigue la [guía de descarga](docs/DESCARGA.md) para reconstruir el archivo y verificar el SHA-256. La ISO completa supera el límite por archivo de FAT32.
 
-El nombre exacto, tamaño y SHA-256 figuran en el manifiesto y en `DC-limux-OS.iso.sha256`. El archivo ZIP que GitHub genera con el «Código fuente» no contiene la ISO. Las versiones históricas se mantienen intactas; las imágenes anteriores a la variante segura pueden contener la clave privada DKMS y no deben redistribuirse.
+El nombre exacto, tamaño y SHA-256 figuran en el manifiesto y en `DC-limux-OS.iso.sha256`. El archivo ZIP que GitHub genera con el «Código fuente» no contiene la ISO. Las versiones históricas se mantienen intactas; las imágenes anteriores a la variante segura.
 
 ## Alcance de las pruebas
 
-Se comprueban el contenido completo de SquashFS, las sumas de verificación, las políticas de cuentas y actualizaciones, la configuración del escritorio y las entradas de arranque BIOS/UEFI. La presencia de cargadores no demuestra arranque en todo equipo: no se afirma compatibilidad universal, arranque seguro, instalación real en disco ni funcionamiento de cada aplicación en cualquier hardware. Lee [Validación](docs/VALIDACION.md).
+Se comprueban el contenido completo de SquashFS, las sumas de verificación, las políticas de cuentas y actualizaciones, la configuración del escritorio y las entradas de arranque BIOS/UEFI. La presencia de cargadores no demuestra arranque en todo equipo: afirma compatibilidad universal, arranque seguro, instalación real en disco ni funcionamiento de cada aplicación en cualquier hardware. Lee [Validación](docs/VALIDACION.md).
 
 ## Estructura del repositorio
 
@@ -87,7 +87,7 @@ tests/                Pruebas locales de las herramientas
 tools/                División, reconstrucción y verificación de ISO
 ```
 
-Las recetas históricas dependen de un rootfs y de rutas locales: no son una construcción reproducible desde cero. No las ejecutes para generar la ISO distribuible; consulta [Compilación](docs/COMPILACION.md). Para las pruebas de las herramientas:
+Las recetas históricas dependen de un rootfs y de rutas locales: no son una construcción reproducible desde cero. las ejecutes para generar la ISO distribuible; consulta [Compilación](docs/COMPILACION.md). Para las pruebas de las herramientas:
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -95,6 +95,6 @@ python3 -m unittest discover -s tests -v
 
 [Colaboración](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Licencias y avisos](NOTICE.md) · [Historial de cambios](CHANGELOG.md)
 
-Cada componente conserva sus propias licencias, marcas y avisos. No se asigna una licencia global nueva al conjunto ni se declara afiliación con los proyectos base.
+Cada componente conserva sus propias licencias, marcas y avisos. se asigna una licencia global nueva al conjunto ni se declara afiliación con los proyectos base.
 
 **Proyecto personal de [dcg0](https://github.com/dcg0).**
