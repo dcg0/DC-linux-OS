@@ -13,6 +13,8 @@
   <img src="https://img.shields.io/badge/arranque-BIOS%20%2B%20UEFI-34E85F?style=for-the-badge" alt="Arranque BIOS y UEFI">
 </p>
 
+[![Validación](https://github.com/dcg0/DC-linux-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/dcg0/DC-linux-OS/actions/workflows/ci.yml) [![Política de seguridad](https://img.shields.io/badge/Seguridad-SECURITY.md-157a53?logo=github)](SECURITY.md)
+
 <p align="center">
   <a href="https://github.com/dcg0/DC-linux-OS/releases/tag/v1.0-reloj-neon"><strong>Descargar la ISO privada</strong></a> ·
   <a href="docs/DESCARGA.md">Unir y verificar</a> ·
