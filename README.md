@@ -29,9 +29,9 @@
 </p>
 <p align="center"><em>Render representativo de la configuración del escritorio; es una captura de un arranque real.</em></p>
 
-## Qué incluye
+ ## Qué incluye
 
-DC-Linux es una remasterización personal basada en **MX Linux 25.3 Xfce x64 / Debian GNU/Linux 13**. es una edición oficial de MX Linux y de Debian 13. El entorno se entrega como sistema en vivo y conserva el instalador de la distribución base.
+DC-Linux es una remasterización personal basada en **MX Linux 25.3 Xfce x64 / Debian GNU/Linux 13**; no es una edición oficial de MX Linux ni de Debian GNU/Linux. El entorno se entrega como sistema en vivo y conserva el instalador de la distribución base.
 
 La ISO nueva se llama `DC-limux-OS.iso` y mide **4,299,620,352 bytes (4.300 GB / 4.004 GiB)**. La imagen completa y sus sumas de verificación se conservan fuera del historial Git; en GitHub se ofrecen partes menores de 2 GiB y un manifiesto que permite reconstruir y verificar la misma ISO, sin recomprimirla.
 
@@ -71,9 +71,9 @@ El repositorio y la versión `v1.0-reloj-neon` son privados; la versión se mant
 
 El nombre exacto, tamaño y SHA-256 figuran en el manifiesto y en `DC-limux-OS.iso.sha256`. El archivo ZIP que GitHub genera con el «Código fuente» no contiene la ISO. Las versiones históricas se mantienen intactas; las imágenes anteriores a la variante segura.
 
-## Alcance de las pruebas
+ ## Alcance de las pruebas
 
-Se comprueban el contenido completo de SquashFS, las sumas de verificación, las políticas de cuentas y actualizaciones, la configuración del escritorio y las entradas de arranque BIOS/UEFI. La presencia de cargadores no demuestra arranque en todo equipo: afirma compatibilidad universal, arranque seguro, instalación real en disco ni funcionamiento de cada aplicación en cualquier hardware. Lee [Validación](docs/VALIDACION.md).
+Se comprueban el contenido completo de SquashFS, las sumas de verificación, las políticas de cuentas y actualizaciones, la configuración del escritorio y las entradas de arranque BIOS/UEFI. La presencia de cargadores no demuestra arranque en todo equipo: no afirma compatibilidad universal, arranque seguro, instalación real en disco ni funcionamiento de cada aplicación en cualquier hardware. Lee [Validación](docs/VALIDACION.md).
 
 ## Estructura del repositorio
 
@@ -90,7 +90,7 @@ tests/                Pruebas locales de las herramientas
 tools/                División, reconstrucción y verificación de ISO
 ```
 
-Las recetas históricas dependen de un rootfs y de rutas locales: no son una construcción reproducible desde cero. las ejecutes para generar la ISO distribuible; consulta [Compilación](docs/COMPILACION.md). Para las pruebas de las herramientas:
+Las recetas históricas dependen de un rootfs y de rutas locales: no son una construcción reproducible desde cero. No las ejecutes para generar la ISO distribuible; consulta [Compilación](docs/COMPILACION.md). Para las pruebas de las herramientas:
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -98,6 +98,6 @@ python3 -m unittest discover -s tests -v
 
 [Colaboración](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Licencias y avisos](NOTICE.md) · [Historial de cambios](CHANGELOG.md)
 
-Cada componente conserva sus propias licencias, marcas y avisos. se asigna una licencia global nueva al conjunto ni se declara afiliación con los proyectos base.
+Cada componente conserva sus propias licencias, marcas y avisos. No se asigna una licencia global nueva al conjunto ni se declara afiliación con los proyectos base.
 
 **Proyecto _ Autor: DC laboratory  [dcg0](https://github.com/dcg0).**
