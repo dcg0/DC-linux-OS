@@ -2,7 +2,7 @@
 
 ## Versión privada
 
-La nueva ISO ligera está en borrador en [v1.0-reloj-neon](https://github.com/dcg0/DC-linux-OS/releases/tag/v1.0-reloj-neon). El repositorio y la versión siguen privados; inicia sesión con una cuenta autorizada. No cambies su visibilidad para resolver un error de acceso. Las ISO y los archivos anteriores permanecen intactos.
+La nueva ISO ligera está en borrador en [v1.0-reloj-neon](https://github.com/dcg0/DC-linux-OS/releases/tag/untagged-976828405a07079e2fd9). El repositorio y la versión siguen privados; inicia sesión con una cuenta autorizada. No cambies su visibilidad para resolver un error de acceso. Las ISO y los archivos anteriores permanecen intactos.
 
 GitHub limita el tamaño individual de los assets de release, así que la ISO se ofrece en partes menores de 2 GiB. Descarga todas las partes `DC-limux-OS.iso.part*` que enumera el manifiesto, además de:
 
@@ -51,7 +51,7 @@ El valor esperado está en `DC-limux-OS.iso.sha256` y en el manifiesto. Un SHA-2
 
 ## Complemento postinstalación
 
-El aviso de primer inicio y el instalador de aplicaciones ya están dentro de la ISO. También se ofrece el [complemento descargable `dc-linux-complemento-es.tar.gz`](https://github.com/dcg0/DC-linux-OS/releases/download/v1.0-reloj-neon/dc-linux-complemento-es.tar.gz) y su [suma SHA-256](https://github.com/dcg0/DC-linux-OS/releases/download/v1.0-reloj-neon/dc-linux-complemento-es.tar.gz.sha256). Solo funciona después de instalar DC-Linux; no se ejecuta en la sesión en vivo y pide confirmación antes de instalar las aplicaciones.
+El aviso de primer inicio y el instalador de aplicaciones ya están dentro de la ISO. También se ofrece el [complemento descargable `dc-linux-complemento-es.tar.gz`](https://github.com/dcg0/DC-linux-OS/releases/download/untagged-976828405a07079e2fd9/dc-linux-complemento-es.tar.gz) y su [suma SHA-256](https://github.com/dcg0/DC-linux-OS/releases/download/untagged-976828405a07079e2fd9/dc-linux-complemento-es.tar.gz.sha256). Solo funciona después de instalar DC-Linux; no se ejecuta en la sesión en vivo y pide confirmación antes de instalar las aplicaciones.
 
 ## USB o máquina virtual
 

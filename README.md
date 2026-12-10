@@ -16,7 +16,7 @@
 [![Validación](https://github.com/dcg0/DC-linux-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/dcg0/DC-linux-OS/actions/workflows/ci.yml) [![Política de seguridad](https://img.shields.io/badge/Seguridad-SECURITY.md-157a53?logo=github)](SECURITY.md)
 
 <p align="center">
-  <a href="https://github.com/dcg0/DC-linux-OS/releases/tag/v1.0-reloj-neon"><strong>Descargar la ISO privada</strong></a> ·
+  <a href="https://github.com/dcg0/DC-linux-OS/releases/tag/untagged-976828405a07079e2fd9"><strong>Descargar la ISO privada</strong></a> ·
   <a href="docs/DESCARGA.md">Unir y verificar</a> ·
   <a href="docs/COMPONENTES.md">Aplicaciones y componentes</a> ·
   <a href="docs/VALIDACION.md">Pruebas y límites</a>
@@ -63,7 +63,7 @@ Para reducir el tamaño, se excluyen de la ISO **LibreOffice, Thunderbird, Java 
 
 Las cuatro primeras aplicaciones se instalan desde los repositorios APT configurados, con traducciones españolas disponibles, y solo tras una confirmación del usuario y autorización habitual de `sudo`. RetroPie se descarga desde el repositorio oficial únicamente tras una confirmación aparte; su configurador certifica expresamente Debian 13. No se incluyen ROMs ni BIOS.
 
-[Descargar el complemento postinstalación](https://github.com/dcg0/DC-linux-OS/releases/download/v1.0-reloj-neon/dc-linux-complemento-es.tar.gz) · [Verificar su SHA-256](https://github.com/dcg0/DC-linux-OS/releases/download/v1.0-reloj-neon/dc-linux-complemento-es.tar.gz.sha256)
+[Descargar el complemento postinstalación](https://github.com/dcg0/DC-linux-OS/releases/download/untagged-976828405a07079e2fd9/dc-linux-complemento-es.tar.gz) · [Verificar su SHA-256](https://github.com/dcg0/DC-linux-OS/releases/download/untagged-976828405a07079e2fd9/dc-linux-complemento-es.tar.gz.sha256)
 
 ## Descarga y comprobación
 

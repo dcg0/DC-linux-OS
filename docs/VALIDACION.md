@@ -13,7 +13,7 @@ La imagen nueva es una compilación experimental. Se revisaron su integridad, el
 | Verificación | La suma del ISO coincide con su [archivo `.sha256`](../release/DC-limux-OS.iso.sha256); el contenido SquashFS integrado coincide por SHA-256 con la copia local validada |
 | Arranque estático | El informe detecta entradas El Torito BIOS e imágenes UEFI, además de MBR/isohybrid/GPT |
 
-La ISO es 282,132,480 bytes (0.263 GiB, 6.16 %) más pequeña que la variante segura anterior. Consulta el [informe de arranque](../metadata/boot-report-light-es.txt), los [datos de SquashFS](../metadata/squashfs-info-light-es.txt) y el [manifiesto de descarga](../release/release-manifest-ligera-es.json).
+La ISO es 282,132,480 bytes (0.263 GiB, 6.16 %) más pequeña que la variante segura anterior. Consulta el [informe de arranque](../metadata/boot-report-ligera-es.txt), los [datos de SquashFS](../metadata/squashfs-info-ligera-es.txt) y el [manifiesto de descarga](../release/release-manifest-ligera-es.json).
 
 ## Seguridad y cuentas
 
