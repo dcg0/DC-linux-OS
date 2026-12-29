@@ -101,3 +101,4 @@ python3 -m unittest discover -s tests -v
 Cada componente conserva sus propias licencias, marcas y avisos. No se asigna una licencia global nueva al conjunto ni se declara afiliación con los proyectos base.
 
 **Proyecto _ Autor: DC laboratory  [dcg0](https://github.com/dcg0).**
+> **Nota:** el `.gitignore` de este repositorio sigue el estándar universal de DC-LAB, adaptado a este proyecto conservando sus reglas específicas.
